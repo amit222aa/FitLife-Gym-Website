@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitLife Gym</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="openPopup()">
+
+  <!-- Popup -->
+  <div class="popup" id="welcomePopup">
+    <div class="popup-content">
+      <h2>👋 Welcome to FitLife Gym</h2>
+      <p>Your fitness journey begins here!</p>
+      <button class="close-btn" onclick="closePopup()">Let's Go</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <h1>FitLife Gym</h1>
+    <p>Your Journey to Fitness Starts Here</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+      <a href="membership.html">Membership</a>
+
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero" id="home">
+    <h1>Push Harder. Get Stronger.</h1>
+    <a href="#contact" class="btn">Join Now</a>
+  </div>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <p>FitLife Gym helps you build strength, endurance, and confidence. With professional trainers and a positive environment, we ensure your transformation journey is motivating and rewarding.</p>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="service">
+      <h3>🏋️ Personal Training</h3>
+      <p>Get one-on-one training sessions with our certified fitness experts.</p>
+    </div>
+    <div class="service">
+      <h3>🤸 Group Classes</h3>
+      <p>Join Yoga, Zumba, and CrossFit classes to stay motivated and fit.</p>
+    </div>
+    <div class="service">
+      <h3>🥗 Nutrition Plans</h3>
+      <p>Personalized diet plans to match your fitness goals and body type.</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery">
+    <h2>Our Gallery</h2>
+    <img src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba" alt="">
+    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a" alt="">
+  </section>
+
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <h2>What Our Members Say</h2>
+    <div class="testimonial active">
+      <p>“FitLife Gym completely changed my lifestyle. The trainers are amazing!”</p>
+      <h4>– Rahul Sharma</h4>
+    </div>
+    <div class="testimonial">
+      <p>“Love the vibe! The Zumba classes are my favorite part of the day.”</p>
+      <h4>– Priya Singh</h4>
+    </div>
+    <div class="testimonial">
+      <p>“Clean, modern equipment and supportive staff. Highly recommend!”</p>
+      <h4>– Aman Verma</h4>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <form onsubmit="return validateForm()">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>📍 Address: 123 Fitness Street, YourCity</p>
+    <p>📞 +91 9418865791 | ✉️ info@fitlife.com</p>
+    <p>&copy; 2025 FitLife Gym | All Rights Reserved</p>
+  </footer>
+
+  <button id="topBtn" onclick="scrollToTop()">↑</button>
+
+  <!-- JavaScript -->
+  <script>
+    // Popup
+    function openPopup() {
+      document.getElementById("welcomePopup").style.display = "flex";
+    }
+    function closePopup() {
+      document.getElementById("welcomePopup").style.display = "none";
+    }
+
+    // Back to top
+    window.onscroll = function() {
+      const topBtn = document.getElementById("topBtn");
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200)
+        topBtn.style.display = "block";
+      else topBtn.style.display = "none";
+    };
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Testimonials slider
+    let index = 0;
+    setInterval(() => {
+      const testimonials = document.querySelectorAll('.testimonial');
+      testimonials.forEach(t => t.classList.remove('active'));
+      index = (index + 1) % testimonials.length;
+      testimonials[index].classList.add('active');
+    }, 4000);
+
+    // Contact form validation
+    function validateForm() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const msg = document.getElementById("message").value.trim();
+
+      if (name === "" || email === "" || msg === "") {
+        alert("Please fill all fields!");
+        return false;
+      }
+      alert("Thank you for contacting FitLife Gym!");
+      return true;
+    }
+  </script>
+
+</body>
+</html>
